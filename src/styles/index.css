@@ -1,0 +1,255 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Unbounded", "Geist", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-serif: "Fraunces", Georgia, serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-glow: var(--primary-glow);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-logo-chip: var(--logo-chip);
+}
+
+:root {
+  --radius: 1rem;
+  --background: oklch(12% 0.01 265);
+  --foreground: oklch(96% 0.008 250);
+  --card: oklch(20% 0.015 265 / 0.56);
+  --card-foreground: oklch(96% 0.008 250);
+  --popover: oklch(16% 0.014 265);
+  --popover-foreground: oklch(96% 0.008 250);
+  --primary: oklch(65% 0.23 30);
+  --primary-glow: oklch(75% 0.17 50);
+  --primary-foreground: oklch(98% 0 0);
+  --secondary: oklch(88% 0.03 255);
+  --secondary-foreground: oklch(12% 0.01 265);
+  --muted: oklch(24% 0.015 265);
+  --muted-foreground: oklch(72% 0.02 260);
+  --accent: oklch(78% 0.08 260);
+  --accent-foreground: oklch(12% 0.01 265);
+  --destructive: oklch(60% 0.22 27);
+  --destructive-foreground: oklch(98% 0 0);
+  --border: oklch(100% 0 0 / 0.11);
+  --input: oklch(100% 0 0 / 0.16);
+  --ring: oklch(65% 0.23 30);
+  --logo-chip: oklch(96% 0.008 250);
+  --gradient-chrome: linear-gradient(180deg, var(--foreground) 30%, var(--accent));
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
+    overflow-anchor: none;
+    background-color: var(--background);
+    color: var(--foreground);
+    color-scheme: dark;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--background);
+    color: var(--foreground);
+    overflow-x: clip;
+    min-height: 100svh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    touch-action: manipulation;
+  }
+}
+
+/* Signature QuadTricks Brand Utilities */
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.label {
+  font-family: var(--font-mono);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+  font-size: 0.72rem;
+}
+
+.glass {
+  background: var(--card);
+  border: 1px solid var(--border);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+
+.glass-strong {
+  background: oklch(16% 0.014 265 / 0.88);
+  border: 1px solid var(--border);
+  -webkit-backdrop-filter: blur(22px);
+  backdrop-filter: blur(22px);
+}
+
+.text-chrome {
+  background: var(--gradient-chrome);
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.btn-glow {
+  background: #e0242f;
+  background-color: color-mix(in oklab, #e0242f 94%, var(--primary));
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.35),
+    inset 0 -10px 16px -8px rgb(0 0 0 / 0.45),
+    0 0 36px -8px color-mix(in oklab, #e0242f 85%, var(--primary-glow));
+  border-radius: 999px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: transform 0.22s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.22s;
+  display: inline-flex;
+  cursor: pointer;
+}
+
+.btn-glow:hover:not(:disabled) {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.45),
+    0 0 54px -4px color-mix(in oklab, #e0242f 90%, var(--primary-glow));
+  transform: translateY(-1px);
+}
+
+.btn-glow:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-glow:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-glass {
+  border: 1px solid var(--input);
+  background: oklch(100% 0 0 / 0.05);
+  color: var(--foreground);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-radius: 999px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  padding: 0.75rem 1.4rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: border-color 0.2s, background-color 0.2s, transform 0.2s;
+  display: inline-flex;
+  cursor: pointer;
+}
+
+.btn-glass:hover:not(:disabled) {
+  border-color: oklch(100% 0 0 / 0.35);
+  background: oklch(100% 0 0 / 0.09);
+}
+
+.btn-glass:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.qt-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+  border: 1px solid var(--border);
+  background: oklch(16% 0.012 265 / 0.78);
+  box-shadow: 0 18px 48px -36px color-mix(in oklch, var(--foreground) 55%, transparent);
+  transition: border-color 0.25s ease, transform 0.25s ease, background-color 0.25s ease;
+}
+
+.qt-card:hover {
+  border-color: color-mix(in oklab, var(--primary) 50%, transparent);
+}
+
+.qt-grid-backdrop {
+  background-image:
+    radial-gradient(60% 45% at 50% 0%, oklch(65% 0.23 30 / 0.14), transparent 70%),
+    radial-gradient(45% 40% at 88% 18%, oklch(75% 0.17 50 / 0.08), transparent 70%),
+    linear-gradient(to right, oklch(100% 0 0 / 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, oklch(100% 0 0 / 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+}
+
+@keyframes fade-up {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-up {
+  animation: 0.65s cubic-bezier(0.2, 0.7, 0.2, 1) both fade-up;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .fade-up {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #11131a !important;
+  }
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  .print-clean {
+    background: #ffffff !important;
+    color: #11131a !important;
+    border-color: #d4d8e2 !important;
+    box-shadow: none !important;
+  }
+}

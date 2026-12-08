@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>QuadTricks Estimate — Your Idea. Your Features. Your Estimate.</title>
+    <meta name="author" content="QuadTricks" />
+    <meta
+      name="description"
+      content="Pick a service, choose your features, and get an instant project cost estimate or PDF quote from QuadTricks — works offline too."
+    />
+    <meta name="theme-color" content="#090a10" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="QT Estimate" />
+    <meta property="og:title" content="QuadTricks Estimate — Project Price Calculator" />
+    <meta
+      property="og:description"
+      content="Your Idea. Your Features. Your Estimate. Instant pricing for websites, apps, logos, promo videos, and hosting by QuadTricks."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://estimate.quadtricks.in/" />
+    <link rel="icon" href="/favicon.webp" type="image/webp" />
+    <link rel="icon" href="/icons/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <script>
+      // Restore clean deep-linked SPA routes when hosted on static GitHub Pages via 404.html redirect.
+      (function (l) {
+        if (l.search[1] === "/") {
+          var decoded = l.search
+            .slice(1)
+            .split("&")
+            .map(function (s) {
+              return s.replace(/~and~/g, "&");
+            })
+            .join("?");
+          window.history.replaceState(
+            null,
+            "",
+            l.pathname.slice(0, -1) + decoded + l.hash
+          );
+        }
+      })(window.location);
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
